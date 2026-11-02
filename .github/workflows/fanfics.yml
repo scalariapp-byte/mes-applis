@@ -2,10 +2,6 @@ name: Mes Fanfics
 
 on:
   push:
-    paths:
-      - "fanfics/**"
-      - "android/fetch-tools.sh"
-      - ".github/workflows/fanfics.yml"
   workflow_dispatch:
 
 jobs:
@@ -18,7 +14,7 @@ jobs:
           node-version: "20"
       - run: npm install --no-save playwright@1
       - run: npx playwright install --with-deps chromium
-      - run: node fanfics/tests/test.cjs
+      - run: node tests/test.cjs
 
   apk:
     needs: tests
@@ -29,12 +25,12 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: fanfics/android/build.sh
+      - run: android/build.sh
       - name: Test Java (vérification en arrière-plan)
         run: |
           mkdir -p /tmp/t
-          javac -nowarn -cp fanfics/android/build/classes:android/.tools/android.jar -d /tmp/t fanfics/tests/java/com/fanfics/app/UpdatesTest.java
-          java -cp /tmp/t:fanfics/android/build/classes:android/.tools/android.jar com.fanfics.app.UpdatesTest fanfics/tests/pages
+          javac -nowarn -cp android/build/classes:android/.tools/android.jar -d /tmp/t tests/java/com/app/UpdatesTest.java
+          java -cp /tmp/t:android/build/classes:android/.tools/android.jar com.fanfics.app.UpdatesTest tests/pages
       - uses: actions/upload-artifact@v4
         with:
           name: mes-fanfics-apk

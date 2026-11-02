@@ -1,5 +1,5 @@
 // Tests de Mes Fanfics dans Chromium (Playwright) :
-//   node fanfics/tests/test.cjs
+//   node tests/test.cjs
 // 1. Lecture des pages d'exemple (pages/) : AO3, FanFiction.net, Wattpad, site quelconque.
 // 2. L'app entière avec un faux pont Android qui sert ces pages au lieu d'Internet.
 const { chromium } = require("playwright");

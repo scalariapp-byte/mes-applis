@@ -6,8 +6,8 @@ import java.util.Map;
 
 /**
  * Lecture des pages AO3 par la vérification en arrière-plan (Java, sans Android).
- *   javac -cp fanfics/android/build/classes:android/.tools/android.jar -d /tmp/t fanfics/tests/java/com/fanfics/app/UpdatesTest.java
- *   java -cp /tmp/t:fanfics/android/build/classes:android/.tools/android.jar com.fanfics.app.UpdatesTest fanfics/tests/pages
+ *   javac -cp android/build/classes:android/.tools/android.jar -d /tmp/t tests/java/com/fanfics/app/UpdatesTest.java
+ *   java -cp /tmp/t:android/build/classes:android/.tools/android.jar com.fanfics.app.UpdatesTest tests/pages
  */
 public class UpdatesTest {
     static String read(String dir, String f) throws Exception {

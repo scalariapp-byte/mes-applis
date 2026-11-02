@@ -134,13 +134,13 @@ Si un site change sa mise en page, la lecture des infos peut casser pour ce site
 
 ## Version navigateur
 
-`fanfics/web/index.html` s'ouvre aussi dans un navigateur de PC (données dans le navigateur). Les navigateurs interdisent à une page de lire d'autres sites : dans ce mode, les infos des fanfics ne se remplissent pas toutes seules.
+`web/index.html` s'ouvre aussi dans un navigateur de PC (données dans le navigateur). Les navigateurs interdisent à une page de lire d'autres sites : dans ce mode, les infos des fanfics ne se remplissent pas toutes seules.
 
 ## Développement
 
 ```
-fanfics/android/build.sh      # -> dist/mes-fanfics.apk (JDK 17+, curl, unzip, zip)
-node fanfics/tests/test.cjs   # tests dans Chromium (Playwright)
+android/build.sh      # -> dist/mes-fanfics.apk (JDK 17+, curl, unzip, zip)
+node tests/test.cjs   # tests dans Chromium (Playwright)
 ```
 
 - `web/parsers.js` : reconnaissance des liens, lecture des pages, des chapitres et des résultats de recherche de chaque site.

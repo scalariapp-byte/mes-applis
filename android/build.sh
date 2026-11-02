@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Compile l'app Android Mes Fanfics sans Android Studio (JDK 17+, curl, unzip, zip).
 #
-#   fanfics/android/build.sh   -> dist/mes-fanfics.apk
+#   android/build.sh   -> dist/mes-fanfics.apk
 set -euo pipefail
 A="$(cd "$(dirname "$0")" && pwd)"
-ROOT="$(cd "$A/../.." && pwd)"
-TOOLS_DIR="$ROOT/android"
+ROOT="$(cd "$A/.." && pwd)"
+TOOLS_DIR="$A"
 T="$TOOLS_DIR/.tools"
 OUT="$A/build"
 VERSION_CODE="${VERSION_CODE:-17}"
@@ -15,7 +15,7 @@ VERSION_NAME="${VERSION_NAME:-4.7}"
 
 rm -rf "$OUT"
 mkdir -p "$OUT/classes" "$OUT/gen" "$OUT/assets"
-# L'interface est la même que la version navigateur : fanfics/web.
+# L'interface est la même que la version navigateur : web/.
 cp "$A/../web/"*.html "$A/../web/"*.js "$A/../web/"*.css "$OUT/assets/"
 
 "$T/aapt2" compile --dir "$A/res" -o "$OUT/res.zip"
