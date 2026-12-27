@@ -1,13 +1,17 @@
-name: APK Android
+name: Manga-scan
 
 on:
   push:
-    branches: ['**']
-    paths: ['public/**', 'android/**', 'capacitor.config.json', 'package*.json', '.github/workflows/android.yml']
+    branches: [main]
+    paths: ['android/lecture/manga-scan/**', '.github/workflows/manga-scan.yml']
   workflow_dispatch:
 
 permissions:
   contents: write
+
+defaults:
+  run:
+    working-directory: android/lecture/manga-scan
 
 jobs:
   build:
@@ -19,6 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: android/lecture/manga-scan/package-lock.json
 
       - uses: actions/setup-java@v5
         with:
@@ -32,7 +37,7 @@ jobs:
         run: npx cap sync android
 
       - name: Compilation de l'APK
-        working-directory: android
+        working-directory: android/lecture/manga-scan/android
         run: |
           echo "SDK Android : $ANDROID_HOME"
           chmod +x gradlew
@@ -42,15 +47,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Manga-scan-apk
-          path: Manga-scan.apk
+          path: android/lecture/manga-scan/Manga-scan.apk
 
       - name: Publication (Release GitHub)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-${{ github.run_number }}
+          tag_name: manga-scan-${{ github.run_number }}
           name: Manga-scan APK n°${{ github.run_number }}
           target_commitish: ${{ github.sha }}
           body: |
             APK Android de Manga-scan (branche ${{ github.ref_name }}, commit ${{ github.sha }}).
             Téléchargez Manga-scan.apk sur votre téléphone, puis autorisez l'installation depuis des sources inconnues.
-          files: Manga-scan.apk
+          files: android/lecture/manga-scan/Manga-scan.apk
+          make_latest: false

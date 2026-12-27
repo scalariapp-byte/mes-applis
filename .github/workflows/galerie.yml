@@ -1,10 +1,15 @@
-name: Build APK
+name: Galerie
 on:
   push:
-    branches: ['**']
+    branches: [main]
+    paths: ['android/medias-et-outils/galerie/**', '.github/workflows/galerie.yml']
   workflow_dispatch:
 permissions:
   contents: write
+defaults:
+  run:
+    working-directory: android/medias-et-outils/galerie
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,18 +20,18 @@ jobs:
       - run: ./gradlew assembleRelease --no-daemon
       - run: cp app/build/outputs/apk/release/app-release.apk Galerie.apk
       - uses: actions/upload-artifact@v4
-        with: { name: galerie-apk, path: Galerie.apk }
+        with: { name: galerie-apk, path: android/medias-et-outils/galerie/Galerie.apk }
       - name: Lire la version
         id: v
         run: echo "name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
       - name: Publier la release
         uses: softprops/action-gh-release@v2
         with:
-          files: Galerie.apk
-          tag_name: v${{ steps.v.outputs.name }}
+          files: android/medias-et-outils/galerie/Galerie.apk
+          tag_name: galerie-v${{ steps.v.outputs.name }}
           target_commitish: ${{ github.sha }}
           name: Galerie ${{ steps.v.outputs.name }}
-          make_latest: true
+          make_latest: false
           body: |
             Galerie, application de galerie Android (Android 11+).
             Télécharger **Galerie.apk** ci-dessous, l'ouvrir sur le téléphone et autoriser l'installation.

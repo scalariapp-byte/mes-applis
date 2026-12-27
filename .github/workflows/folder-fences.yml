@@ -1,6 +1,14 @@
-name: build
-on: [push, workflow_dispatch]
+name: Folder Fences
+on:
+  push:
+    branches: [main]
+    paths: ['android/medias-et-outils/folder-fences/**', '.github/workflows/folder-fences.yml']
+  workflow_dispatch:
 permissions: { contents: write }
+defaults:
+  run:
+    working-directory: android/medias-et-outils/folder-fences
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -12,11 +20,11 @@ jobs:
         with: { gradle-version: 8.14.3 }
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
-        with: { name: folder-fences-apk, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: folder-fences-apk, path: android/medias-et-outils/folder-fences/app/build/outputs/apk/debug/*.apk }
       - name: Release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk FolderFences.apk
-          gh release create v1.0 FolderFences.apk --target "$GITHUB_SHA" --title "Folder Fences v1.0" \
+          gh release create folder-fences-v1.0 FolderFences.apk --target "$GITHUB_SHA" --latest=false --title "Folder Fences v1.0" \
             --notes "Widget Android de dossier d'apps aux coins arrondis. Installer FolderFences.apk." \
-            || gh release upload v1.0 FolderFences.apk --clobber
+            || gh release upload folder-fences-v1.0 FolderFences.apk --clobber

@@ -2,7 +2,13 @@ name: Mes Fanfics
 
 on:
   push:
+    branches: [main]
+    paths: ['android/lecture/mes-fanfics/**', '.github/workflows/mes-fanfics.yml']
   workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: android/lecture/mes-fanfics
 
 jobs:
   tests:
@@ -34,4 +40,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: mes-fanfics-apk
-          path: dist/mes-fanfics.apk
+          path: android/lecture/mes-fanfics/dist/mes-fanfics.apk
