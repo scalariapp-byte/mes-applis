@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0910">
+<title>Mes Fanfics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <small id="hello">Bonjour</small>
+      <h1>Mes Fanfics</h1>
+    </div>
+    <button id="btnUpdates" class="icon" title="Chercher les nouveaux chapitres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.6M20 4v7h-7"/></svg></button>
+  </div>
+  <div id="hstats" class="hstats"></div>
+  <input id="search" type="search" placeholder="Filtrer ma liste : titre, auteur, fandom, tag…" autocomplete="off">
+  <nav id="tabs"></nav>
+  <div class="filters">
+    <select id="fFandom"></select>
+    <select id="fShelf"></select>
+    <select id="fSort">
+      <option value="added">Ajout récent</option>
+      <option value="updated">Mise à jour récente</option>
+      <option value="title">Titre</option>
+      <option value="author">Auteur</option>
+      <option value="stars">Ma note</option>
+      <option value="words">Longueur</option>
+    </select>
+  </div>
+  <div id="progress" hidden></div>
+</header>
+
+<section id="continue" hidden>
+  <h3>Continuer la lecture</h3>
+  <div id="contList"></div>
+</section>
+
+<main id="list"></main>
+<p id="empty" hidden></p>
+
+<nav id="bottomNav">
+  <button id="navHome" class="on" title="Bibliothèque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1zM8 4h4v16H8M13.5 5.2l3.9-1 3.6 14.5-3.9 1z"/></svg><span>Biblio</span></button>
+  <button id="btnSearch" title="Découvrir des fanfics"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Découvrir</span></button>
+  <button id="fab" title="Ajouter des liens"><b>+</b></button>
+  <button id="btnAccounts" title="Mes auteurs favoris, chercher un compte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Auteurs</span></button>
+  <button id="btnMenu" title="Réglages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Réglages</span></button>
+</nav>
+
+<!-- Ajout -->
+<div id="addSheet" class="sheet" hidden>
+  <div class="panel">
+    <h2>Ajouter des fanfics</h2>
+    <p class="hint">Colle un ou plusieurs liens (AO3, FanFiction.net, Wattpad ou n'importe quel site). Tu peux aussi partager une page vers l'app depuis ton navigateur.</p>
+    <textarea id="addText" rows="6" placeholder="https://archiveofourown.org/works/…"></textarea>
+    <label class="row">Ranger dans
+      <select id="addStatus"></select>
+    </label>
+    <label class="row">Étagère
+      <input id="addShelf" list="shelves" placeholder="facultatif">
+    </label>
+    <div class="actions">
+      <button class="ghost" data-close>Annuler</button>
+      <button id="addGo" class="primary">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fiche -->
+<div id="detail" class="sheet" hidden>
+  <div class="panel tall" id="detailBody"></div>
+</div>
+
+<!-- Menu -->
+<div id="menu" class="sheet" hidden>
+  <div class="panel">
+    <h2>Réglages</h2>
+    <button class="item" id="mExport">Sauvegarder ma liste (fichier)</button>
+    <button class="item" id="mImport">Restaurer une sauvegarde</button>
+    <button class="item" id="mRefreshAll">Relire les infos de toutes les fanfics</button>
+    <label class="item check"><input type="checkbox" id="setNotify"> 🔔 Me prévenir des nouveaux chapitres et des nouvelles histoires de mes auteurs</label>
+    <button class="item" id="mCheckNow">Vérifier les nouveautés maintenant</button>
+    <div class="sec">Synchronisation Google Drive</div>
+    <div id="syncBox"></div>
+    <div class="sec">Lecture</div>
+    <label class="item check"><input type="checkbox" id="setAuto"> Traduire automatiquement les chapitres et résumés</label>
+    <label class="row">Traduire en
+      <select id="setLang">
+        <option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option>
+        <option value="de">Allemand</option><option value="it">Italien</option><option value="pt">Portugais</option>
+      </select>
+    </label>
+    <label class="row">Mode léger
+      <select id="setLite">
+        <option value="auto">Automatique (petits téléphones)</option><option value="on">Toujours</option><option value="off">Jamais</option>
+      </select>
+    </label>
+    <button class="item" id="mClearCache" style="margin-top:10px">Effacer les chapitres et traductions gardés sur le téléphone</button>
+    <div class="sec">Mes comptes</div>
+    <div id="accounts"></div>
+    <p class="hint">Colle le lien de ton profil FanFiction.net, AO3 ou Wattpad avec le bouton + pour importer tes favoris.</p>
+    <p class="hint" id="stats"></p>
+    <div class="actions"><button class="ghost" data-close>Fermer</button></div>
+  </div>
+</div>
+
+<!-- Lecteur -->
+<div id="reader" class="view" hidden>
+  <div id="rProgWrap"><i id="rProg"></i></div>
+  <div class="rtop">
+    <button class="icon" id="rBack" title="Retour">←</button>
+    <div class="rtitle"><b id="rFic"></b><small id="rCh"></small></div>
+    <button class="icon small" id="rTheme" title="Ambiance">🌙</button>
+    <button class="icon small" id="rSmaller" title="Texte plus petit">A−</button>
+    <button class="icon small" id="rBigger" title="Texte plus grand">A+</button>
+  </div>
+  <div id="rBanner" hidden></div>
+  <div id="rBody"></div>
+  <div class="rbot">
+    <button id="rPrev" class="ghost">◀</button>
+    <select id="rList"></select>
+    <button id="rNext" class="ghost">▶</button>
+  </div>
+</div>
+
+<!-- Recherche -->
+<div id="searchView" class="view" hidden>
+  <div class="rtop">
+    <button class="icon" id="sBack" title="Retour">←</button>
+    <div class="rtitle" id="sTitle" hidden></div>
+    <input id="sQuery" type="search" placeholder="Chercher une fanfic…" autocomplete="off" enterkeyhint="search">
+    <button class="icon" id="sGo" title="Chercher">🔍</button>
+  </div>
+  <div class="sopts">
+    <div class="seg pill" id="sMode"><button data-mode="stories" class="on">📖 Histoires</button><button data-mode="accounts">⭐ Auteurs</button></div>
+    <div class="seg" id="sSite">
+      <button data-site="ao3" class="on">AO3</button><button data-site="ffn">FanFiction.net</button><button data-site="wattpad">Wattpad</button>
+    </div>
+    <div class="filters" id="sAo3Opts">
+      <select id="sLang">
+        <option value="">Toutes langues</option><option value="fr">Français</option><option value="en">Anglais</option>
+        <option value="es">Espagnol</option><option value="de">Allemand</option><option value="it">Italien</option><option value="pt-BR">Portugais</option>
+      </select>
+      <select id="sSort">
+        <option value="">Pertinence</option><option value="kudos_count">Kudos</option><option value="revised_at">Mise à jour</option>
+        <option value="hits">Vues</option><option value="word_count">Longueur</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="sComplete"> Terminées</label>
+    </div>
+    <div class="filters" id="sWpOpts" hidden>
+      <select id="wLang">
+        <option value="">Toutes langues</option><option value="Français">Français</option><option value="English">Anglais</option>
+        <option value="Español">Espagnol</option><option value="Deutsch">Allemand</option><option value="Italiano">Italien</option><option value="Português">Portugais</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="wComplete"> Terminées</label>
+      <label class="chk"><input type="checkbox" id="wMature" checked> Mature</label>
+    </div>
+    <p class="hint" id="sHelp" hidden style="margin:6px 2px 0;font-size:12px">"phrase exacte" · #tag · @auteur · -exclure · tous les mots sont requis</p>
+  </div>
+  <div class="seg" id="sSections" hidden></div>
+  <div id="sResults"></div>
+</div>
+
+<!-- Lien de profil -->
+<div id="profileSheet" class="sheet" hidden>
+  <div class="panel">
+    <h2 id="pfTitle"></h2>
+    <p class="hint" id="pfHint"></p>
+    <button class="item" id="pfMine"></button>
+    <button class="item" id="pfAuthor">Ajouter à mes auteurs favoris</button>
+    <div class="actions"><button class="ghost" data-close>Annuler</button></div>
+  </div>
+</div>
+
+<datalist id="shelves"></datalist>
+<div id="toast" hidden></div>
+<input id="fileIn" type="file" accept="application/json,.json" hidden>
+
+<script src="parsers.js"></script>
+<script src="app.js"></script>
+<script src="translate.js"></script>
+<script src="reader.js"></script>
+<script src="search.js"></script>
+<script src="accounts.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>
