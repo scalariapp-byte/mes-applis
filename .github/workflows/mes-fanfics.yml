@@ -37,6 +37,11 @@ jobs:
           mkdir -p /tmp/t
           javac -nowarn -cp android/build/classes:android/.tools/android.jar -d /tmp/t tests/java/com/fanfics/app/UpdatesTest.java
           java -cp /tmp/t:android/build/classes:android/.tools/android.jar com.fanfics.app.UpdatesTest tests/pages
+      - name: Signer avec la clé privée
+        env:
+          SIGN_KEYSTORE_BASE64: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: bash "$GITHUB_WORKSPACE/outils/signer-apk.sh" dist/mes-fanfics.apk
       - uses: actions/upload-artifact@v4
         with:
           name: mes-fanfics-apk

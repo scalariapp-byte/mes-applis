@@ -20,6 +20,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: "8.13" }
       - run: gradle assembleRelease --no-daemon && cp app/build/outputs/apk/release/app-release.apk FanficHub.apk && ls -la FanficHub.apk && echo $((1000 + GITHUB_RUN_NUMBER)) > version.txt && echo "V=$(cat version.txt)" >> $GITHUB_ENV
+      - name: Signer avec la clé privée
+        env:
+          SIGN_KEYSTORE_BASE64: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: bash "$GITHUB_WORKSPACE/outils/signer-apk.sh" FanficHub.apk app/hub.keystore hub fanfichub
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: fanfic-hub-latest
