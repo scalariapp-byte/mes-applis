@@ -1,8 +1,12 @@
+<div align="center">
+
 # Deck
 
-Transforme un vieux téléphone Android en **Stream Deck** pour ton PC Windows, relié par câble USB.
+**Transforme un vieux téléphone Android en Stream Deck pour ton PC Windows, relié en USB.**
 
-Par MyBlackWhite.
+[Télécharger l'APK](https://github.com/scalariapp-byte/mes-applis/raw/main/pc-et-materiel/stream-deck/Deck-0.33.apk) · [Tuto pas à pas](https://scalariapp-byte.github.io/tuto-vieux-telephone-stream-deck.html)
+
+</div>
 
 ## Ce que ça fait
 
@@ -44,20 +48,27 @@ Sans ces programmes, le reste du Deck marche quand même.
 
 ## Installation
 
-### 1. Compiler et installer l'appli
+### 1. Installer l'appli sur le téléphone
 
-Avec Android Studio, ouvre le dossier du projet et lance l'appli sur le téléphone branché.
+Télécharge [Deck-0.33.apk](https://github.com/scalariapp-byte/mes-applis/raw/main/pc-et-materiel/stream-deck/Deck-0.33.apk) depuis le téléphone, ouvre-le et autorise l'installation.
 
-Tu peux aussi passer par la ligne de commande :
+<details>
+<summary>Ou la compiler toi-même</summary>
+
+Ouvre ce dossier dans Android Studio et lance l'appli sur le téléphone branché, ou utilise la ligne de commande :
 
 ```bat
 gradlew.bat assembleDebug
 adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
+</details>
+
 Appuie ensuite sur le bouton Accueil du téléphone et choisis **Deck** comme écran d'accueil, « Toujours ».
 
 ### 2. Lancer le serveur sur le PC
+
+[Télécharge ce dépôt en ZIP](https://github.com/scalariapp-byte/mes-applis/archive/refs/heads/main.zip), décompresse-le et ouvre `pc-et-materiel/stream-deck`.
 
 Double-clique sur `pc/Lancer Deck.cmd`. Le serveur démarre en arrière-plan, sans fenêtre.
 
@@ -129,3 +140,11 @@ Le serveur PowerShell (`pc/deck-serveur.ps1`) écoute sur `localhost:8765`. Il f
 - **Pas de températures.** LibreHardwareMonitor doit tourner en administrateur avec le serveur web sur le port 8085.
 - **FPS à 0.** Il faut AMD Adrenalin, et un jeu au premier plan.
 - **La notification « Débogage USB connecté » ne part pas.** Depuis Android 11, on ne peut pas la désactiver, et le Deck a besoin du débogage USB pour parler au PC. Le Deck la cache en s'affichant en plein écran. Elle ne réapparaît que dans les autres apps ou quand tu glisses depuis le haut.
+
+## Licence
+
+Usage personnel gratuit, redistribution et usage commercial interdits sans autorisation : voir [LICENSE](LICENSE).
+
+---
+
+[← Toutes les applis](../../README.md) · Fait par **MyBlackWhite** · [Site](https://scalariapp-byte.github.io/)

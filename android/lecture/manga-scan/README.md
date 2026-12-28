@@ -1,17 +1,14 @@
+<div align="center">
+
 # Manga-scan
 
-Lecteur de manga web qui récupère automatiquement catalogue, chapitres et pages depuis l'**API publique MangaDex** (https://api.mangadex.org). Aucune dépendance npm.
+**Un lecteur de manga simple, branché sur le catalogue MangaDex.**
 
-## Lancer
+[Télécharger l'APK](https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk)
 
-```bash
-npm start          # http://localhost:3000
-npm test           # test hors-ligne (API MangaDex simulée)
-```
+</div>
 
-Node.js ≥ 18 requis. Port configurable : `PORT=8080 npm start`.
-
-## Fonctions
+## Ce que ça fait
 
 - Catalogue : populaires, récemment mis à jour, mieux notés ; recherche par titre.
 - Choix de la langue des chapitres (FR par défaut, EN, ES, PT, IT, DE).
@@ -20,23 +17,39 @@ Node.js ≥ 18 requis. Port configurable : `PORT=8080 npm start`.
 - Reprise automatique : « Continuer la lecture » mémorise chapitre et page (stockage local du navigateur).
 - Installable sur mobile (manifest PWA).
 
-## Architecture
+## Installer
 
-- `server.js` : serveur HTTP Node qui relaie l'API MangaDex (User-Agent, cache mémoire) et sert de proxy d'images restreint aux hôtes MangaDex.
-- `public/` : interface en JavaScript natif.
+Android 8 ou plus. Télécharge [Manga-scan.apk](https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk), ouvre-le et autorise l'installation. L'appli interroge MangaDex directement, sans serveur.
 
-## Limites
+## À savoir
 
 - Seuls les chapitres hébergés sur MangaDex sont lisibles ; les chapitres d'éditeurs officiels (liens externes) sont masqués. Beaucoup de licences connues n'ont donc pas de chapitres disponibles.
 - MangaDex limite le débit (~5 requêtes/s) ; le cache serveur atténue ce point.
-- Le contenu provient de MangaDex et de ses groupes de traduction : respectez leurs conditions d'utilisation et le droit d'auteur de votre pays.
+- Le contenu provient de MangaDex et de ses groupes de traduction : respecte leurs conditions d'utilisation et le droit d'auteur de ton pays.
 
-## APK Android
+## Développement
 
-L'APK est compilé automatiquement par GitHub Actions (`.github/workflows/android.yml`) à chaque push touchant l'app, puis publié dans les **Releases** du dépôt (fichier `Manga-scan.apk`).
+Version web (Node.js 18 ou plus, aucune dépendance) :
 
-Dans l'APK, l'app appelle MangaDex directement (HTTP natif de Capacitor) : aucun serveur n'est nécessaire.
+```bash
+npm start          # http://localhost:3000 (autre port : PORT=8080 npm start)
+npm test           # test hors ligne, MangaDex simulé
+```
 
-Installation : téléchargez `Manga-scan.apk` depuis le téléphone → ouvrez-le → autorisez « Installer des applications inconnues » pour le navigateur → Installer.
+APK (JDK 21 et Android SDK) :
 
-Compilation locale (Android SDK + JDK 21 requis) : `npm ci && npm run android:build` → `android/app/build/outputs/apk/debug/app-debug.apk`.
+```bash
+npm ci && npm run android:build   # android/app/build/outputs/apk/debug/
+```
+
+- `server.js` : serveur HTTP Node qui relaie l'API MangaDex (User-Agent, cache mémoire) et sert de proxy d'images restreint aux hôtes MangaDex.
+- `public/` : interface en JavaScript natif.
+- `.github/workflows/manga-scan.yml`, à la racine du dépôt : compilation automatique de l'APK.
+
+## Licence
+
+Usage personnel gratuit, redistribution et usage commercial interdits sans autorisation : voir [LICENSE](LICENSE).
+
+---
+
+[← Toutes les applis](../../../README.md) · Fait par **MyBlackWhite** · [Site](https://scalariapp-byte.github.io/)
