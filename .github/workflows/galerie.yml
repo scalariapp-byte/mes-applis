@@ -19,6 +19,11 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - run: ./gradlew assembleRelease --no-daemon
       - run: cp app/build/outputs/apk/release/app-release.apk Galerie.apk
+      - name: Signer avec la clé privée
+        env:
+          SIGN_KEYSTORE_BASE64: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: bash "$GITHUB_WORKSPACE/outils/signer-apk.sh" Galerie.apk keystore/galerie.keystore galerie galerie
       - uses: actions/upload-artifact@v4
         with: { name: galerie-apk, path: android/medias-et-outils/galerie/Galerie.apk }
       - name: Lire la version
