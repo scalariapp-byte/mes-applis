@@ -21,9 +21,9 @@ import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Mise à jour depuis la release GitHub « fanfichub » (version.txt = numéro de build). */
+/** Mise à jour depuis la release GitHub « fanfic-hub-latest » du dépôt mes-applis (version.txt = numéro de build). */
 object Updater {
-    private const val REL = "https://github.com/scalariapp-byte/Navigateur/releases/download/fanfichub/"
+    private const val REL = "https://github.com/scalariapp-byte/mes-applis/releases/download/fanfic-hub-latest/"
 
     fun current(ctx: Context): Long = ctx.packageManager.getPackageInfo(ctx.packageName, 0).let {
         if (Build.VERSION.SDK_INT >= 28) it.longVersionCode else @Suppress("DEPRECATION") it.versionCode.toLong()
@@ -32,7 +32,7 @@ object Updater {
     /** Dernière version : nom de la release via l'API GitHub (pas de cache CDN), sinon version.txt sans cache. */
     suspend fun latest(): Long? = withContext(Dispatchers.IO) {
         runCatching {
-            val c = URL("https://api.github.com/repos/scalariapp-byte/Navigateur/releases/tags/fanfichub").openConnection() as HttpURLConnection
+            val c = URL("https://api.github.com/repos/scalariapp-byte/mes-applis/releases/tags/fanfic-hub-latest").openConnection() as HttpURLConnection
             c.useCaches = false; c.connectTimeout = 10000; c.readTimeout = 10000
             c.setRequestProperty("Accept", "application/vnd.github+json"); c.setRequestProperty("Cache-Control", "no-cache")
             Regex("\"name\"\\s*:\\s*\"Fanfic Hub v(\\d+)\"").find(c.inputStream.bufferedReader().readText())!!.groupValues[1].toLong()

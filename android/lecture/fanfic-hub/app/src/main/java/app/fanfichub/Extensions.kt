@@ -108,7 +108,9 @@ data class ExtDef(
 /** Extensions : les 4 sites intégrés (activables) + extensions communautaires installées depuis des dépôts GitHub. */
 object Ext {
     val builtIn = listOf("AO3", "Wattpad", "FanFiction.net", "Spirit Fanfics")
-    const val DEFAULT_REPO = "https://raw.githubusercontent.com/scalariapp-byte/Navigateur/claude/password-manager-app-8t7fic/extensions/index.json"
+    const val DEFAULT_REPO = "https://raw.githubusercontent.com/scalariapp-byte/mes-applis/main/android/lecture/fanfic-hub/extensions/index.json"
+    /** Adresse d'avant le déménagement vers mes-applis : remplacée au lancement chez ceux qui l'ont enregistrée. */
+    private const val OLD_REPO = "https://raw.githubusercontent.com/scalariapp-byte/Navigateur/claude/password-manager-app-8t7fic/extensions/index.json"
     val enabled = mutableStateListOf<String>()
     val installed = mutableStateListOf<ExtDef>()
     val catalog = mutableStateListOf<Pair<String, String>>() // nom → adresse du fichier
@@ -118,7 +120,7 @@ object Ext {
     fun init(ctx: Context) {
         prefs = ctx.getSharedPreferences("ext", Context.MODE_PRIVATE)
         enabled.clear(); enabled.addAll(prefs.getStringSet("enabled", null) ?: builtIn.toSet())
-        repos.clear(); repos.addAll(prefs.getString("repos", null)?.split('\n')?.filter { it.isNotBlank() } ?: listOf(DEFAULT_REPO))
+        repos.clear(); repos.addAll(prefs.getString("repos", null)?.split('\n')?.filter { it.isNotBlank() }?.map { if (it == OLD_REPO) DEFAULT_REPO else it }?.distinct() ?: listOf(DEFAULT_REPO))
         installed.clear(); prefs.getString("installed", null)?.let { s -> JSONArray(s).let { a -> (0 until a.length()).mapNotNull { runCatching { ExtDef.parse(a.getString(it)) }.getOrNull() } } }?.let { installed.addAll(it) }
     }
     private fun save() = prefs.edit().putStringSet("enabled", enabled.toSet()).putString("repos", repos.joinToString("\n"))

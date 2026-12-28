@@ -7,4 +7,4 @@ Lecteur Android de fanfictions, au design sombre et soigné.
 - **Spirit Fanfics, Wattpad, FanFiction.net** : bibliothèque du compte, ou ajout par lien / partage depuis Chrome.
 - **Mises à jour** intégrées (onglet Compte ou bannière sur l’accueil).
 
-APK : https://github.com/scalariapp-byte/Navigateur/releases/download/fanfichub/FanficHub.apk
+APK : https://github.com/scalariapp-byte/mes-applis/releases/download/fanfic-hub-latest/FanficHub.apk

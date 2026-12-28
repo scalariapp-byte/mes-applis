@@ -3,7 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
-val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+// +1000 : le compteur repart de 1 dans mes-applis, or la dernière version de l'ancien dépôt est la 190.
+val run = 1000 + (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
 android {
     signingConfigs { create("hub") { storeFile = file("hub.keystore"); storePassword = "fanfichub"; keyAlias = "hub"; keyPassword = "fanfichub" } }
     namespace = "app.fanfichub"

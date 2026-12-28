@@ -5,6 +5,7 @@ Les applis de [MyBlackWhite](https://scalariapp-byte.github.io/), rangées par t
 | Thème | Appli | Ce qu'elle fait |
 |---|---|---|
 | Lecture | [Manga-scan](android/lecture/manga-scan) | Lecteur de manga (MangaDex) |
+| Lecture | [Fanfic Hub](android/lecture/fanfic-hub) | Lecteur de fanfictions (AO3, Wattpad…) |
 | Lecture | [Mes Fanfics](android/lecture/mes-fanfics) | Range tes fanfics à partir de leurs liens |
 | Lecture | [Pagivore](android/lecture/pagivore) | Collection de BD et mangas |
 | Médias et outils | [Galerie](android/medias-et-outils/galerie) | Galerie photo avec éditeur |
