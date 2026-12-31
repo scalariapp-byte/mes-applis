@@ -12,7 +12,7 @@ android {
         applicationId = "com.galerie.app"
         minSdk = 30
         targetSdk = 35
-        versionCode = 45
+        versionCode = 46
         versionName = "5.5"
         resourceConfigurations += listOf("fr")
     }

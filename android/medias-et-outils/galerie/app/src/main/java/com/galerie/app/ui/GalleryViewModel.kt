@@ -222,7 +222,7 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     // ---------- Ouverture depuis une autre appli (vignette de l'appareil photo…) ----------
-    /** Vrai une fois la photo reçue retrouvée dans la bibliothèque : on peut alors défiler dans toutes les autres. */
+    /** Vrai une fois la photo reçue retrouvée dans la bibliothèque : on peut alors défiler dans son album. */
     var externalLinked by mutableStateOf(false)
         private set
     private var linkJob: Job? = null
@@ -237,13 +237,12 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
                     .flowOn(Dispatchers.Default).first()
             } ?: return@launch
             val (list, m) = found
-            val inTimeline = withContext(Dispatchers.Default) {
-                resolve(Source.Timeline, list, emptyList(), settings.value).any { it.id == m.id }
+            // On défile dans le dossier de la photo (DCIM/Camera pour l'appareil photo), sur le téléphone comme sur la carte SD.
+            val buckets = withContext(Dispatchers.Default) {
+                list.filter { it.relativePath == m.relativePath }.mapTo(HashSet()) { it.bucketId }
             }
-            // Photo masquée par un filtre ou un album caché : on défile dans son album.
-            val source = if (inTimeline) Source.Timeline else Source.AlbumSrc(setOf(m.bucketId))
             stack.clear()
-            stack.add(Screen.Viewer(source, m.id))
+            stack.add(Screen.Viewer(Source.AlbumSrc(buckets), m.id))
             externalLinked = true
         }
     }

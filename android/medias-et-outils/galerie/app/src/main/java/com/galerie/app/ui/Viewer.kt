@@ -206,13 +206,11 @@ fun ViewerScreen(vm: GalleryViewModel, source: Source, startId: Long) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = Color.White) }
-                Column(Modifier.weight(1f)) {
-                    Text(Format.shortDate(current.date), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                    Text(
-                        "${Format.time(current.date)} · ${current.bucketName}", color = Color.White.copy(alpha = 0.7f),
-                        style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                // La date n'est affichée que dans « Détails ».
+                Text(
+                    current.bucketName, color = Color.White, style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
+                )
                 Text("${pager.currentPage + 1} / ${items.size}", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium)
                 if (alone) IconButton({ vm.openHome() }) { Icon(Icons.Filled.PhotoLibrary, "Toutes les photos", tint = Color.White) }
                 IconButton({ info = true }) { Icon(Icons.Outlined.Info, "Détails", tint = Color.White) }

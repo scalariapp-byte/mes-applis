@@ -15,7 +15,7 @@
 - Albums + collections automatiques : Favoris, Vidéos, Captures, GIF, HD, Panoramas, Récents, Gros fichiers, Doublons, Corbeille
 - Recherche (nom, album, date, type)
 - Visionneuse : zoom profond, vidéo (vitesse, muet, ±10 s), diaporama, EXIF + carte, modifier, fond d'écran, renommer
-- Ouverture depuis la vignette de l'appareil photo, avec défilement dans toutes les photos
+- Ouverture depuis la vignette de l'appareil photo, avec défilement dans les photos prises avec le téléphone
 - Libérer de l'espace, corbeille avec restauration, thèmes clair/sombre/AMOLED
 - Éditeur avec filtres et courbes
 
