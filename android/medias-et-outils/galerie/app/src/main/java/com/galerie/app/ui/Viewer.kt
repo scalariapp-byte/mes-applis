@@ -56,6 +56,7 @@ import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.RestoreFromTrash
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.PhotoCamera
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.ScreenRotation
 import androidx.compose.material.icons.filled.Slideshow
 import androidx.compose.material.icons.filled.Wallpaper
@@ -127,12 +128,16 @@ import me.saket.telephoto.zoomable.rememberZoomableState
 @Composable
 fun ViewerScreen(vm: GalleryViewModel, source: Source, startId: Long) {
     val items by rememberItems(vm, source)
+    val ctx = LocalContext.current
+    // Ouverte par une autre appli, la visionneuse est seule dans la pile : on revient à cette appli.
+    // Mémorisé : sinon un second appui pendant l'animation de sortie fermerait Galerie.
+    val alone = remember { vm.stack.size == 1 }
+    val back: () -> Unit = { if (!vm.pop() && alone) ctx.findActivity()?.finish() }
     if (items.isEmpty()) {
-        LaunchedEffect(Unit) { vm.pop() }
+        LaunchedEffect(Unit) { back() }
         Box(Modifier.fillMaxSize().background(Color.Black))
         return
     }
-    val ctx = LocalContext.current
     val settings by vm.settings.collectAsState()
     val startIndex = remember { items.indexOfFirst { it.id == startId }.coerceAtLeast(0) }
     val pager = rememberPagerState(initialPage = startIndex) { items.size }
@@ -200,7 +205,7 @@ fun ViewerScreen(vm: GalleryViewModel, source: Source, startId: Long) {
                     .statusBarsPadding().padding(horizontal = 4.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton({ vm.pop() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = Color.White) }
+                IconButton(back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Retour", tint = Color.White) }
                 Column(Modifier.weight(1f)) {
                     Text(Format.shortDate(current.date), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
                     Text(
@@ -209,6 +214,7 @@ fun ViewerScreen(vm: GalleryViewModel, source: Source, startId: Long) {
                     )
                 }
                 Text("${pager.currentPage + 1} / ${items.size}", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium)
+                if (alone) IconButton({ vm.openHome() }) { Icon(Icons.Filled.PhotoLibrary, "Toutes les photos", tint = Color.White) }
                 IconButton({ info = true }) { Icon(Icons.Outlined.Info, "Détails", tint = Color.White) }
             }
         }

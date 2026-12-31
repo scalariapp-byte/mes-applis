@@ -16,12 +16,18 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import com.galerie.app.data.mediaStoreId
+import com.galerie.app.ui.Access
 import com.galerie.app.ui.ExternalViewer
 import com.galerie.app.ui.GalerieTheme
 import com.galerie.app.ui.GalleryViewModel
+import com.galerie.app.ui.Perms
 import com.galerie.app.ui.Root
 import com.galerie.app.ui.ThemeMode
 import com.galerie.app.ui.UiEvent
+
+/** Ouvrir une photo depuis une autre appli, ou la revoir depuis la vignette de l'appareil photo. */
+private val VIEW_ACTIONS = setOf(Intent.ACTION_VIEW, "android.provider.action.REVIEW", "com.android.camera.action.REVIEW")
 
 class MainActivity : ComponentActivity() {
     private val vm: GalleryViewModel by viewModels()
@@ -30,10 +36,15 @@ class MainActivity : ComponentActivity() {
         vm.onIntentResult(it.resultCode == RESULT_OK)
     }
 
+    private val permLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        val uri = intent?.data
+        if (uri != null && Perms.access(this) != Access.NONE) vm.linkExternal(uri)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val external = intent?.takeIf { it.action == Intent.ACTION_VIEW }?.data
+        val external = intent?.takeIf { it.action in VIEW_ACTIONS }?.data
         val externalType = intent?.type ?: external?.let { contentResolver.getType(it) }
 
         setContent {
@@ -59,7 +70,15 @@ class MainActivity : ComponentActivity() {
                         }
                     }
                 }
-                if (external != null) ExternalViewer(external, externalType, onBack = { finish() })
+                if (external != null && !vm.externalLinked) {
+                    LaunchedEffect(Unit) {
+                        when {
+                            Perms.access(this@MainActivity) != Access.NONE -> vm.linkExternal(external)
+                            external.scheme == "file" || mediaStoreId(external) != null -> permLauncher.launch(Perms.request)
+                        }
+                    }
+                    ExternalViewer(external, externalType, onBack = { finish() })
+                }
                 else Root(vm)
             }
         }

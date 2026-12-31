@@ -21,7 +21,7 @@
 
 | Appli | Ce qu'elle fait | Android | |
 |---|---|---|---|
-| **[Galerie](android/medias-et-outils/galerie)** | Range, retrouve et retouche tes photos | 11 ou plus | [Télécharger](https://github.com/scalariapp-byte/mes-applis/releases/download/galerie-v5.4/Galerie.apk) |
+| **[Galerie](android/medias-et-outils/galerie)** | Range, retrouve et retouche tes photos | 11 ou plus | [Télécharger](https://github.com/scalariapp-byte/mes-applis/releases/download/galerie-v5.5/Galerie.apk) |
 | **[Folder Fences](android/medias-et-outils/folder-fences)** | Ajoute des dossiers d'applis sur ton écran d'accueil | 8 ou plus | [Télécharger](https://github.com/scalariapp-byte/mes-applis/releases/download/folder-fences-v1.0/FolderFences.apk) |
 
 ## PC et matériel

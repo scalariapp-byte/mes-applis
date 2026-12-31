@@ -45,3 +45,16 @@ data class Album(
     val size: Long,
     val latest: Long,
 )
+
+/** Identifiant MediaStore d'une adresse content://media/<volume>/<images|video|file>/…/<id>, sinon null. */
+fun mediaStoreId(uri: Uri): Long? {
+    val p = uri.pathSegments
+    if (uri.scheme != "content" || uri.authority != "media" || p.size < 3 || p[1] !in setOf("images", "video", "file")) return null
+    return p.last().toLongOrNull()
+}
+
+/** Vrai si l'adresse reçue d'une autre appli désigne ce média (identifiant MediaStore ou chemin de fichier). */
+fun Media.matches(uri: Uri): Boolean {
+    if (uri.scheme == "content") return mediaStoreId(uri) == id
+    return uri.scheme == "file" && name.isNotEmpty() && uri.path?.endsWith("/$relativePath$name") == true
+}

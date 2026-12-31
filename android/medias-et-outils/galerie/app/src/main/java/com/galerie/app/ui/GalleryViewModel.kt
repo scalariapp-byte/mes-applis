@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.IntentSender
 import android.database.ContentObserver
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.runtime.getValue
@@ -16,6 +17,7 @@ import androidx.lifecycle.viewModelScope
 import com.galerie.app.data.Album
 import com.galerie.app.data.Media
 import com.galerie.app.data.MediaRepository
+import com.galerie.app.data.matches
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -25,13 +27,16 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 enum class SortMode(val label: String) { TAKEN("Date de capture"), ADDED("Date d'ajout"), NAME("Nom"), SIZE("Taille") }
 enum class Filter(val label: String) { ALL("Tout"), PHOTOS("Photos"), VIDEOS("Vidéos") }
@@ -215,6 +220,36 @@ class GalleryViewModel(app: Application) : AndroidViewModel(app) {
         stack.removeAt(stack.lastIndex)
         return true
     }
+
+    // ---------- Ouverture depuis une autre appli (vignette de l'appareil photo…) ----------
+    /** Vrai une fois la photo reçue retrouvée dans la bibliothèque : on peut alors défiler dans toutes les autres. */
+    var externalLinked by mutableStateOf(false)
+        private set
+    private var linkJob: Job? = null
+
+    fun linkExternal(uri: Uri) {
+        if (externalLinked || linkJob?.isActive == true) return
+        start()
+        linkJob = viewModelScope.launch {
+            // Une photo tout juste prise peut arriver dans MediaStore avec un peu de retard.
+            val found = withTimeoutOrNull(15_000) {
+                all.mapNotNull { list -> list.firstOrNull { it.matches(uri) }?.let { list to it } }
+                    .flowOn(Dispatchers.Default).first()
+            } ?: return@launch
+            val (list, m) = found
+            val inTimeline = withContext(Dispatchers.Default) {
+                resolve(Source.Timeline, list, emptyList(), settings.value).any { it.id == m.id }
+            }
+            // Photo masquée par un filtre ou un album caché : on défile dans son album.
+            val source = if (inTimeline) Source.Timeline else Source.AlbumSrc(setOf(m.bucketId))
+            stack.clear()
+            stack.add(Screen.Viewer(source, m.id))
+            externalLinked = true
+        }
+    }
+
+    /** Depuis la visionneuse ouverte par une autre appli : afficher la galerie complète. */
+    fun openHome() { selection = emptySet(); stack.clear(); stack.add(Screen.Home) }
 
     // ---------- Requêtes ----------
     fun byIds(ids: Set<Long>): List<Media> =
