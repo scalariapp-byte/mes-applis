@@ -22,7 +22,7 @@
 
 <p align="center">Les tomes que tu as, ceux que tu lis et ceux dont tu as envie, avec ta note et tes statistiques.</p>
 
-<p align="center"><sub>Capture avec des données d'exemple</sub></p>
+<p align="center"><sub>Capture avec des couvertures du domaine public · <a href="../../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 

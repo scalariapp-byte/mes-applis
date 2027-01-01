@@ -22,7 +22,7 @@
 
 <p align="center">AO3, Wattpad, Spirit Fanfics et FanFiction.net dans une seule bibliothèque. Tu reprends à l'endroit exact, même hors ligne.</p>
 
-<p align="center"><sub>Aperçu dessiné, avec des données d'exemple</sub></p>
+<p align="center"><sub>Aperçu dessiné, avec des fanfictions connues · <a href="../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 

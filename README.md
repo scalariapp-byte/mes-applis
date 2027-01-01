@@ -16,7 +16,7 @@
 <img src="docs/readme/accueil.webp" width="820" alt="Mes Fanfics, Galerie et Manga-scan">
 </p>
 
-<p align="center"><sub>Gratuit · Visuels avec des données d'exemple</sub></p>
+<p align="center"><sub>Gratuit · Visuels avec des données d'exemple · <a href="docs/readme/CREDITS.md">Crédits des images</a></sub></p>
 
 ## Lecture
 

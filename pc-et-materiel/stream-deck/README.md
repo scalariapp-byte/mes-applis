@@ -26,7 +26,7 @@
 
 <p align="center">Lance tes jeux, tes applis et tes raccourcis clavier. Le téléphone affiche aussi les performances du PC.</p>
 
-<p align="center"><sub>Aperçu dessiné, avec des données d'exemple</sub></p>
+<p align="center"><sub>Aperçu dessiné, avec des données d'exemple · <a href="../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 

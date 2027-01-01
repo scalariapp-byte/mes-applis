@@ -22,7 +22,7 @@
 
 <p align="center">Titre, auteur, tags et résumé se remplissent seuls. Tu ranges, tu notes et tu lis au même endroit.</p>
 
-<p align="center"><sub>Capture avec des données d'exemple</sub></p>
+<p align="center"><sub>Capture avec des fanfictions connues · <a href="../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 

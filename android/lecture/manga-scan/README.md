@@ -22,7 +22,7 @@
 
 <p align="center">Le catalogue MangaDex dans ta langue, avec tes favoris. L'appli retient ton chapitre et ta page.</p>
 
-<p align="center"><sub>Capture avec des données d'exemple</sub></p>
+<p align="center"><sub>Capture illustrée avec <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a>, de David Revoy (CC BY 4.0) · <a href="../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 

@@ -26,7 +26,7 @@
 
 <p align="center">Une chronologie de 2 à 8 colonnes et des albums automatiques : favoris, captures, doublons, gros fichiers.</p>
 
-<p align="center"><sub>Aperçu dessiné, avec des données d'exemple</sub></p>
+<p align="center"><sub>Aperçu dessiné, avec des photos libres · <a href="../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 <br>
 
