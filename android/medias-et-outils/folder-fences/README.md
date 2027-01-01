@@ -22,7 +22,7 @@
 
 <p align="center">Un widget par thème, avec son titre et sa taille. Touche une icône et l'appli se lance.</p>
 
-<p align="center"><sub>Aperçu dessiné, avec des données d'exemple</sub></p>
+<p align="center"><sub>Aperçu dessiné, avec des données d'exemple · <a href="../../../docs/readme/CREDITS.md">Crédits</a></sub></p>
 
 ## Installer
 
