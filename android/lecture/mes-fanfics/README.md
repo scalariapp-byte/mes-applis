@@ -1,26 +1,46 @@
-<div align="center">
+<h1 align="center">Mes Fanfics</h1>
 
-# Mes Fanfics
+<p align="center">Colle un lien : l'appli range, traduit et suit tes fanfics.</p>
 
-**Colle un lien : l'appli range, traduit et suit tes fanfics.**
+<p align="center">
+<a href="https://github.com/scalariapp-byte/mes-applis/raw/main/android/lecture/mes-fanfics/dist/mes-fanfics.apk"><img src="../../../docs/readme/bouton-android.svg" width="440" alt="Télécharger pour Android"></a>
+</p>
 
-[Télécharger l'APK](https://github.com/scalariapp-byte/mes-applis/raw/main/android/lecture/mes-fanfics/dist/mes-fanfics.apk)
+<p align="center"><sub>Gratuit · Android 8 ou plus</sub></p>
 
-</div>
+<p align="center">
+<a href="https://discord.gg/JAg7dEp3c"><img src="../../../docs/readme/bouton-discord.svg" width="440" alt="Rejoindre le Discord"></a>
+</p>
 
-## Ce que ça fait
+<br>
 
-| | |
-|---|---|
-| **Ajouter** | Colle un ou plusieurs liens, ou partage une page depuis ton navigateur. Titre, auteur, tags et résumé se remplissent seuls. |
-| **Ranger** | À lire, en cours, lue ou abandonnée, note sur 5, étagères et notes personnelles. |
-| **Lire** | Lecteur intégré avec trois ambiances, reprise à l'endroit exact, chapitres ouverts gardés hors ligne. |
-| **Traduire** | Chapitres et résumés traduits automatiquement, dans 6 langues. |
-| **Chercher** | Recherche sur AO3, FanFiction.net et Wattpad, par titre, fandom, couple, tag ou pseudo. |
-| **Suivre** | Notification quand un chapitre ou une histoire de tes auteurs favoris sort (AO3 et Wattpad). |
-| **Synchroniser** | Même bibliothèque sur deux téléphones grâce à un fichier Google Drive. |
+<p align="center">
+<img src="../../../docs/readme/mes-fanfics.webp" width="820" alt="Mes Fanfics">
+</p>
+
+<h3 align="center">Un lien suffit</h3>
+
+<p align="center">Titre, auteur, tags et résumé se remplissent seuls. Tu ranges, tu notes et tu lis au même endroit.</p>
+
+<p align="center"><sub>Capture avec des données d'exemple</sub></p>
+
+<br>
+
+<h3 align="center">Traduite pendant que tu lis</h3>
+
+<p align="center">Chapitres et résumés traduits automatiquement, dans 6 langues.</p>
+
+<br>
+
+<h3 align="center">Toujours à jour</h3>
+
+<p align="center">Une notification quand un auteur favori publie sur AO3 ou Wattpad, et la même bibliothèque sur deux téléphones avec Google Drive.</p>
 
 ## Installer
+
+<p align="center">
+<a href="https://github.com/scalariapp-byte/mes-applis/raw/main/android/lecture/mes-fanfics/dist/mes-fanfics.apk"><img src="../../../docs/readme/bouton-android.svg" width="440" alt="Télécharger pour Android"></a>
+</p>
 
 Android 8 ou plus. Télécharge [mes-fanfics.apk](https://github.com/scalariapp-byte/mes-applis/raw/main/android/lecture/mes-fanfics/dist/mes-fanfics.apk) (environ 90 Ko), ouvre-le et autorise l'installation.
 
@@ -28,10 +48,25 @@ Android 8 ou plus. Télécharge [mes-fanfics.apk](https://github.com/scalariapp-
 
 Ta liste reste sur ton téléphone, avec une sauvegarde possible en fichier. Quand la traduction est active, le texte des chapitres est envoyé à Google Traduction ; tu peux la couper dans les réglages.
 
-## Guide
+## En savoir plus
+
+<details>
+<summary><b>Toutes les fonctions</b></summary>
+<br>
+
+- **Ajouter** : Colle un ou plusieurs liens, ou partage une page depuis ton navigateur. Titre, auteur, tags et résumé se remplissent seuls.
+- **Ranger** : À lire, en cours, lue ou abandonnée, note sur 5, étagères et notes personnelles.
+- **Lire** : Lecteur intégré avec trois ambiances, reprise à l'endroit exact, chapitres ouverts gardés hors ligne.
+- **Traduire** : Chapitres et résumés traduits automatiquement, dans 6 langues.
+- **Chercher** : Recherche sur AO3, FanFiction.net et Wattpad, par titre, fandom, couple, tag ou pseudo.
+- **Suivre** : Notification quand un chapitre ou une histoire de tes auteurs favoris sort (AO3 et Wattpad).
+- **Synchroniser** : Même bibliothèque sur deux téléphones grâce à un fichier Google Drive.
+
+</details>
 
 <details>
 <summary><b>Ajouter, ranger et sauvegarder</b></summary>
+<br>
 
 - **Ajouter** : touche **+** et colle un ou plusieurs liens (un par ligne, ou un texte qui en contient), ou **partage** une page depuis ton navigateur / l'app AO3 vers **Mes Fanfics**.
 - L'app va lire elle-même les infos : titre, auteur, fandoms, relations, personnages, tags, classement, nombre de mots, chapitres, terminée ou non, résumé.
@@ -44,6 +79,7 @@ Ta liste reste sur ton téléphone, avec une sauvegarde possible en fichier. Qua
 
 <details>
 <summary><b>L'interface</b></summary>
+<br>
 
 - **Biblio** : ta liste, avec en tête tes chiffres (fanfics, en cours, lues, mots lus) et le carrousel **Continuer la lecture** : un toucher et tu reprends pile où tu en étais.
 - Chaque fanfic a une **couverture générée** : la couleur vient du fandom (toutes les fics Harry Potter ont la même teinte), le motif du titre.
@@ -54,6 +90,7 @@ Ta liste reste sur ton téléphone, avec une sauvegarde possible en fichier. Qua
 
 <details>
 <summary><b>Lire dans l'appli</b></summary>
+<br>
 
 - **📖 Lire** (dans la fiche ou dans les résultats de recherche) ouvre le lecteur : liste des chapitres, ◀ ▶, taille du texte A− / A+.
 - L'app retient le chapitre et l'endroit où tu en es ; « Reprendre au chap. N » te ramène pile là. Un chapitre lu jusqu'en bas compte comme lu.
@@ -64,6 +101,7 @@ Ta liste reste sur ton téléphone, avec une sauvegarde possible en fichier. Qua
 
 <details>
 <summary><b>Traduction</b></summary>
+<br>
 
 - Les chapitres et les résumés qui ne sont pas en français sont traduits automatiquement (bandeau « Traduit automatiquement · Voir l'original »).
 - Menu ⋮ : activer ou couper la traduction, choisir la langue (français, anglais, espagnol, allemand, italien, portugais).
@@ -75,6 +113,7 @@ Ta liste reste sur ton téléphone, avec une sauvegarde possible en fichier. Qua
 
 <details>
 <summary><b>Rechercher des fanfics</b></summary>
+<br>
 
 - Bouton 🔍 : recherche sur AO3, FanFiction.net ou Wattpad (titre, fandom, personnage, couple, tag…).
 - Sur AO3 : filtre par langue, « Terminées » seulement, tri par kudos, mise à jour, vues ou longueur.
@@ -93,6 +132,7 @@ Wattpad renvoie des résultats approximatifs : l'app les filtre et les trie elle
 
 <details>
 <summary><b>Auteurs favoris et recherche par pseudo</b></summary>
+<br>
 
 - Dans la fiche d'une fanfic : **☆ Auteur favori** à côté du nom de l'auteur l'enregistre (✓ pour le retirer). Toucher son nom ouvre son profil.
 - Bouton **Auteurs** en bas : la liste de tes auteurs favoris, chacun avec **Voir le profil** (ses histoires, favoris…). Au-dessus, la recherche par pseudo pour en trouver d'autres.
@@ -103,11 +143,9 @@ Wattpad renvoie des résultats approximatifs : l'app les filtre et les trie elle
 
 **Comptes**, tape un pseudo : l'app le cherche en même temps sur AO3, FanFiction.net et Wattpad et montre les comptes trouvés. **Tout voir** ouvre sa page avec tout ce qui est public :
 
-| Site | Sections |
-|---|---|
-| FanFiction.net | Ses histoires, ses favoris, ses auteurs favoris |
-| AO3 | Ses œuvres, ses marque-pages (les abonnements AO3 sont privés) |
-| Wattpad | Ses histoires, ses listes de lecture, les comptes suivis |
+- **FanFiction.net** : Ses histoires, ses favoris, ses auteurs favoris
+- **AO3** : Ses œuvres, ses marque-pages (les abonnements AO3 sont privés)
+- **Wattpad** : Ses histoires, ses listes de lecture, les comptes suivis
 
 Depuis cette page : ajouter ou lire chaque histoire, ouvrir le profil d'un auteur suivi, **C'est moi : importer mes favoris**, **☆ Auteur favori**. Retour revient à la page précédente.
 
@@ -117,14 +155,13 @@ Sur FanFiction.net, seul le pseudo exact est retenu (le site propose aussi des n
 
 <details>
 <summary><b>Importer tes favoris</b></summary>
+<br>
 
 Touche **+** et colle le lien de ton profil, ou partage ta page de profil vers l'app. L'app demande : **« C'est mon compte »** (importer tes favoris) ou **« Ajouter à mes auteurs favoris »** (le lien est celui d'un auteur).
 
-| Site | Lien du profil | Ce qui est importé |
-|---|---|---|
-| FanFiction.net | `fanfiction.net/u/123456/Pseudo` | Histoires favorites (étagère « Favoris FanFiction.net ») et auteurs favoris |
-| AO3 | `archiveofourown.org/users/Pseudo` | Marque-pages, toutes les pages (étagère « Marque-pages AO3 »). Les auteurs suivis (abonnements) sont privés sur AO3 : impossible à lire sans connexion. |
-| Wattpad | `wattpad.com/user/Pseudo` | Histoires de tes listes de lecture et comptes suivis |
+- **FanFiction.net** : `fanfiction.net/u/123456/Pseudo`. Histoires favorites (étagère « Favoris FanFiction.net ») et auteurs favoris
+- **AO3** : `archiveofourown.org/users/Pseudo`. Marque-pages, toutes les pages (étagère « Marque-pages AO3 »). Les auteurs suivis (abonnements) sont privés sur AO3 : impossible à lire sans connexion.
+- **Wattpad** : `wattpad.com/user/Pseudo`. Histoires de tes listes de lecture et comptes suivis
 
 - Les histoires importées sont marquées ★ Favorites. Celles déjà dans ta liste ne sont pas dupliquées.
 - Menu ⋮ > **Mes comptes** > **Synchroniser** : ajoute ce que tu as mis en favori depuis le dernier import.
@@ -135,6 +172,7 @@ Touche **+** et colle le lien de ton profil, ou partage ta page de profil vers l
 
 <details>
 <summary><b>Notifications</b></summary>
+<br>
 
 Environ toutes les 4 heures, quand il y a du réseau, l'app vérifie en arrière-plan (sans s'ouvrir) :
 - **tes auteurs favoris AO3 et Wattpad** : nouvelle histoire publiée, ou nouveaux chapitres sur leurs histoires ;
@@ -152,6 +190,7 @@ Limites :
 
 <details>
 <summary><b>Synchronisation Google Drive</b></summary>
+<br>
 
 Réglages > **Synchronisation Google Drive** :
 1. Sur le premier téléphone : **Créer le fichier sur Google Drive**. Dans le sélecteur qui s'ouvre, choisis **Drive** (menu ☰), puis Enregistrer.
@@ -165,13 +204,12 @@ Il faut l'app **Google Drive** installée sur les deux téléphones. Drive trans
 
 <details>
 <summary><b>Sites pris en charge et limites</b></summary>
+<br>
 
-| Site | Ce qui est lu |
-|---|---|
-| Archive of Our Own | Tout (y compris les fanfics « adultes »). Les fanfics réservées aux membres connectés ne sont pas lisibles : remplis-les avec **Modifier**. |
-| Wattpad | Titre, auteur, résumé, tags, nombre de parties, terminée ou non. |
-| FanFiction.net | Tout. La page est chargée dans un navigateur intégré à l'app, comme si tu l'ouvrais toi-même, pour passer la vérification anti-robot. Si le site demande de cocher une case, l'app te montre la page : coche-la et la fanfic s'ajoute. Ensuite le site s'en souvient et ne redemande plus pendant un moment. S'il est en maintenance, réessaie plus tard. « Ouvrir » t'emmène au chapitre suivant celui que tu as lu. |
-| Autres sites | Titre, résumé et auteur quand la page les annonce (balises de partage). Si le site bloque la lecture, l'app réessaie avec le navigateur intégré. |
+- **Archive of Our Own** : Tout (y compris les fanfics « adultes »). Les fanfics réservées aux membres connectés ne sont pas lisibles : remplis-les avec **Modifier**.
+- **Wattpad** : Titre, auteur, résumé, tags, nombre de parties, terminée ou non.
+- **FanFiction.net** : Tout. La page est chargée dans un navigateur intégré à l'app, comme si tu l'ouvrais toi-même, pour passer la vérification anti-robot. Si le site demande de cocher une case, l'app te montre la page : coche-la et la fanfic s'ajoute. Ensuite le site s'en souvient et ne redemande plus pendant un moment. S'il est en maintenance, réessaie plus tard. « Ouvrir » t'emmène au chapitre suivant celui que tu as lu.
+- **Autres sites** : Titre, résumé et auteur quand la page les annonce (balises de partage). Si le site bloque la lecture, l'app réessaie avec le navigateur intégré.
 
 Si un site change sa mise en page, la lecture des infos peut casser pour ce site : la fanfic reste ajoutée et modifiable à la main.
 
@@ -179,6 +217,7 @@ Si un site change sa mise en page, la lecture des infos peut casser pour ce site
 
 <details>
 <summary><b>Légèreté</b></summary>
+<br>
 
 - APK d'environ 90 Ko, aucune bibliothèque externe.
 - Avec 2 000 fanfics sur un téléphone lent (processeur simulé 6 fois plus lent) : démarrage 0,9 s, changement d'onglet 43 ms. La liste n'affiche que ce qui est à l'écran.
@@ -188,7 +227,9 @@ Si un site change sa mise en page, la lecture des infos peut casser pour ce site
 
 </details>
 
-## Développement
+<details>
+<summary><b>Développement</b></summary>
+<br>
 
 ```
 android/build.sh      # -> dist/mes-fanfics.apk (JDK 17+, curl, unzip, zip)
@@ -202,10 +243,14 @@ node tests/test.cjs   # tests dans Chromium (Playwright)
 
 `web/index.html` s'ouvre aussi dans un navigateur de PC (données dans le navigateur). Les navigateurs interdisent à une page de lire d'autres sites : dans ce mode, les infos des fanfics ne se remplissent pas toutes seules.
 
+</details>
+
 ## Licence
 
 Usage personnel gratuit, redistribution et usage commercial interdits sans autorisation : voir [LICENSE](LICENSE).
 
 ---
 
-[← Toutes les applis](../../../README.md) · Fait par **MyBlackWhite** · [Site](https://scalariapp-byte.github.io/)
+<p align="center">
+<a href="../../../README.md">← Toutes les applis</a> · Fait par <b>MyBlackWhite</b> · <a href="https://scalariapp-byte.github.io/">Site</a>
+</p>
