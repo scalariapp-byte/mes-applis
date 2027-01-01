@@ -1896,7 +1896,9 @@ function chargerZXing() {
   if (window.ZXing) return Promise.resolve();
   return loadScript('vendor/zxing.min.js').catch(() => loadScript('https://unpkg.com/@zxing/library@0.23.0/umd/index.min.js'));
 }
-(window.requestIdleCallback || setTimeout)(() => chargerZXing().catch(() => {}), 1500);
+const prechargerZXing = () => chargerZXing().catch(() => {});
+if (window.requestIdleCallback) requestIdleCallback(prechargerZXing, { timeout: 1500 });
+else setTimeout(prechargerZXing, 1500);
 
 /* ---------- Choisir une édition dans « Toutes les éditions » ---------- */
 let curDetail = null;
