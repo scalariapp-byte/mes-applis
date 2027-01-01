@@ -1,23 +1,40 @@
-<div align="center">
+<h1 align="center">Manga-scan</h1>
 
-# Manga-scan
+<p align="center">Un lecteur de manga simple, branché sur le catalogue MangaDex.</p>
 
-**Un lecteur de manga simple, branché sur le catalogue MangaDex.**
+<p align="center">
+<a href="https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk"><img src="../../../docs/readme/bouton-android.svg" width="440" alt="Télécharger pour Android"></a>
+</p>
 
-[Télécharger l'APK](https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk)
+<p align="center"><sub>Gratuit · Android 8 ou plus</sub></p>
 
-</div>
+<p align="center">
+<a href="https://discord.gg/JAg7dEp3c"><img src="../../../docs/readme/bouton-discord.svg" width="440" alt="Rejoindre le Discord"></a>
+</p>
 
-## Ce que ça fait
+<br>
 
-- Catalogue : populaires, récemment mis à jour, mieux notés ; recherche par titre.
-- Choix de la langue des chapitres (FR par défaut, EN, ES, PT, IT, DE).
-- Fiche manga : description, tags, liste des chapitres (dédoublonnés), favoris.
-- Lecteur : défilement vertical (webtoon) ou page par page (clic/flèches), préchargement, chapitre suivant/précédent.
-- Reprise automatique : « Continuer la lecture » mémorise chapitre et page (stockage local du navigateur).
-- Installable sur mobile (manifest PWA).
+<p align="center">
+<img src="../../../docs/readme/manga-scan.webp" width="820" alt="Manga-scan">
+</p>
+
+<h3 align="center">Choisis, lis, reprends</h3>
+
+<p align="center">Le catalogue MangaDex dans ta langue, avec tes favoris. L'appli retient ton chapitre et ta page.</p>
+
+<p align="center"><sub>Capture avec des données d'exemple</sub></p>
+
+<br>
+
+<h3 align="center">Lis comme tu préfères</h3>
+
+<p align="center">Défilement vertical pour les webtoons, ou page par page. La suite se précharge.</p>
 
 ## Installer
+
+<p align="center">
+<a href="https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk"><img src="../../../docs/readme/bouton-android.svg" width="440" alt="Télécharger pour Android"></a>
+</p>
 
 Android 8 ou plus. Télécharge [Manga-scan.apk](https://github.com/scalariapp-byte/mes-applis/releases/download/manga-scan-1/Manga-scan.apk), ouvre-le et autorise l'installation. L'appli interroge MangaDex directement, sans serveur.
 
@@ -27,7 +44,24 @@ Android 8 ou plus. Télécharge [Manga-scan.apk](https://github.com/scalariapp-b
 - MangaDex limite le débit (~5 requêtes/s) ; le cache serveur atténue ce point.
 - Le contenu provient de MangaDex et de ses groupes de traduction : respecte leurs conditions d'utilisation et le droit d'auteur de ton pays.
 
-## Développement
+## En savoir plus
+
+<details>
+<summary><b>Toutes les fonctions</b></summary>
+<br>
+
+- Catalogue : populaires, récemment mis à jour, mieux notés ; recherche par titre.
+- Choix de la langue des chapitres (FR par défaut, EN, ES, PT, IT, DE).
+- Fiche manga : description, tags, liste des chapitres (dédoublonnés), favoris.
+- Lecteur : défilement vertical (webtoon) ou page par page (clic/flèches), préchargement, chapitre suivant/précédent.
+- Reprise automatique : « Continuer la lecture » mémorise chapitre et page (stockage local du navigateur).
+- Installable sur mobile (manifest PWA).
+
+</details>
+
+<details>
+<summary><b>Développement</b></summary>
+<br>
 
 Version web (Node.js 18 ou plus, aucune dépendance) :
 
@@ -46,10 +80,14 @@ npm ci && npm run android:build   # android/app/build/outputs/apk/debug/
 - `public/` : interface en JavaScript natif.
 - `.github/workflows/manga-scan.yml`, à la racine du dépôt : compilation automatique de l'APK.
 
+</details>
+
 ## Licence
 
 Usage personnel gratuit, redistribution et usage commercial interdits sans autorisation : voir [LICENSE](LICENSE).
 
 ---
 
-[← Toutes les applis](../../../README.md) · Fait par **MyBlackWhite** · [Site](https://scalariapp-byte.github.io/)
+<p align="center">
+<a href="../../../README.md">← Toutes les applis</a> · Fait par <b>MyBlackWhite</b> · <a href="https://scalariapp-byte.github.io/">Site</a>
+</p>
