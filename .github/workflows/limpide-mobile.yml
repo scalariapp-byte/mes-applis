@@ -1,0 +1,57 @@
+name: Limpide mobile
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ['pc-et-materiel/limpide-mobile/**', '.github/workflows/limpide-mobile.yml']
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "limpide-mobile-${{ github.ref }}", cancel-in-progress: true }
+defaults:
+  run:
+    working-directory: pc-et-materiel/limpide-mobile
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - run: gradle assembleRelease lintRelease
+      - name: Signer avec la clé privée
+        env:
+          SIGN_KEYSTORE_BASE64: ${{ secrets.SIGN_KEYSTORE_BASE64 }}
+          SIGN_PASSWORD: ${{ secrets.SIGN_PASSWORD }}
+        run: bash "$GITHUB_WORKSPACE/outils/signer-apk.sh" app/build/outputs/apk/release/app-release.apk
+      - run: cp app/build/outputs/apk/release/app-release.apk Limpide-mobile.apk; ls -l Limpide-mobile.apk; cat app/build/reports/lint-results-release.txt 2>/dev/null | head -60
+      - uses: actions/upload-artifact@v4
+        with: { name: limpide-mobile-apk, path: pc-et-materiel/limpide-mobile/Limpide-mobile.apk }
+  essai:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { api: [28, 31, 35] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: limpide-mobile-apk, path: pc-et-materiel/limpide-mobile }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -q ffmpeg > /dev/null
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: ${{ matrix.api == 35 && 'google_apis' || 'default' }}
+          profile: pixel_5
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim -camera-back emulated
+          disable-animations: true
+          working-directory: pc-et-materiel/limpide-mobile
+          script: bash essais/essai.sh Limpide-mobile.apk sortie
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "essai-${{ matrix.api }}", path: pc-et-materiel/limpide-mobile/sortie }

@@ -1,0 +1,15 @@
+<resources>
+    <string name="nom">Limpide mobile</string>
+    <string name="partage">Envoyer au PC</string>
+    <color name="fond">#101113</color>
+    <style name="Limpide" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@color/fond</item>
+        <item name="android:navigationBarColor">@color/fond</item>
+        <item name="android:colorAccent">#E8EAED</item>
+    </style>
+    <style name="Limpide.Petit" parent="android:Theme.Material.Dialog.NoActionBar.MinWidth">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorAccent">#E8EAED</item>
+    </style>
+</resources>
